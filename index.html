@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>201 Password Strength Analyzer - Cybersecurity</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 64 64" role="img" aria-label="Shield and key logo">
+      <path d="M32 4 L54 12 V30 C54 45 44 55 32 60 C20 55 10 45 10 30 V12 Z" fill="none" stroke="#f5b942" stroke-width="4"/>
+      <circle cx="32" cy="27" r="7" fill="none" stroke="#f5b942" stroke-width="4"/>
+      <path d="M32 34 V47 M32 42 H40" stroke="#f5b942" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+    <div>
+      <p class="kicker">Project 201 - Cybersecurity</p>
+      <h1>Password Strength Analyzer</h1>
+    </div>
+  </div>
+  <p class="privacy">Runs fully offline. Your password never leaves this page and is never saved.</p>
+</header>
+
+<main>
+  <section class="card" aria-labelledby="analyzeHeading">
+    <h2 id="analyzeHeading">Analyze a password</h2>
+    <label for="pwInput">Password to test (use a sample, not a real one you reuse)</label>
+    <div class="row">
+      <input id="pwInput" type="password" autocomplete="off" spellcheck="false" placeholder="Type a sample password">
+      <button id="toggleShow" type="button">Show</button>
+      <button id="clearBtn" type="button">Clear</button>
+    </div>
+    <div class="samples">
+      <span>Try:</span>
+      <button type="button" class="sample" data-pw="password123">password123</button>
+      <button type="button" class="sample" data-pw="qwerty2024!">qwerty2024!</button>
+      <button type="button" class="sample" data-pw="correct-horse-battery-staple">a passphrase</button>
+      <button type="button" class="sample" data-pw="Tr7$kQ9!mZ2#xW">random 14 chars</button>
+    </div>
+
+    <div class="meter-wrap">
+      <div class="meter-head">
+        <span id="strengthLabel">No password yet</span>
+        <span id="scoreText"></span>
+      </div>
+      <div class="meter" role="progressbar" aria-label="Password strength" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="meterBarWrap">
+        <div id="meterBar"></div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><span class="stat-num" id="statLength">0</span><span class="stat-name">Length</span></div>
+      <div class="stat"><span class="stat-num" id="statPool">0</span><span class="stat-name">Charset pool size</span></div>
+      <div class="stat"><span class="stat-num" id="statEntropy">0 bits</span><span class="stat-name">Raw entropy</span></div>
+      <div class="stat"><span class="stat-num" id="statAdjusted">0 bits</span><span class="stat-name">Adjusted entropy</span></div>
+    </div>
+
+    <h3>Character sets used</h3>
+    <ul id="charsetList" class="checks"></ul>
+
+    <h3>Pattern checks</h3>
+    <ul id="patternList" class="checks"></ul>
+
+    <h3>Estimated crack time</h3>
+    <p class="note">Assumption: attacker must try half of all combinations on average (2 raised to adjusted entropy minus 1 guesses). Real speed depends on how the password was hashed and stored.</p>
+    <table class="crack">
+      <thead><tr><th>Attack scenario</th><th>Assumed speed</th><th>Time to crack</th></tr></thead>
+      <tbody id="crackBody"></tbody>
+    </table>
+
+    <h3>How to make it stronger</h3>
+    <ul id="tipsList" class="tips"></ul>
+  </section>
+
+  <section class="card" aria-labelledby="genHeading">
+    <h2 id="genHeading">Generate a strong password</h2>
+    <p class="note">Generated with the browser cryptographic random source (crypto.getRandomValues), entirely on this device.</p>
+    <div class="row wrap">
+      <label for="genLength">Length: <strong id="genLengthVal">16</strong></label>
+      <input id="genLength" type="range" min="8" max="64" value="16">
+    </div>
+    <div class="row wrap toggles">
+      <label><input type="checkbox" id="optLower" checked> Lowercase a-z</label>
+      <label><input type="checkbox" id="optUpper" checked> Uppercase A-Z</label>
+      <label><input type="checkbox" id="optDigit" checked> Digits 0-9</label>
+      <label><input type="checkbox" id="optSymbol" checked> Symbols</label>
+    </div>
+    <p id="genError" class="error" role="alert"></p>
+    <div class="row">
+      <input id="genOutput" type="text" readonly placeholder="Your generated password appears here">
+      <button id="genBtn" type="button" class="primary">Generate</button>
+      <button id="copyBtn" type="button">Copy</button>
+      <button id="useBtn" type="button">Analyze it</button>
+    </div>
+    <p id="copyMsg" class="note" aria-live="polite"></p>
+  </section>
+</main>
+
+<footer>
+  <p>Educational tool for your own passwords and learning only. Never test other people's passwords or systems without their permission.</p>
+  <p class="credit">Built by MITHAIGHAR TOUFIQ</p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
